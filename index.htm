@@ -1,0 +1,1685 @@
+<!doctype html>
+<html lang="fr">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oriente moi! - Orientation scolaire et professionnelle</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #2c3e50;
+            width: 100%;
+            height: 100%;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4a90e2 0%, #50c878 100%);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4a90e2;
+            position: relative;
+        }
+
+        .logo-circle::after {
+            content: '→';
+            position: absolute;
+            right: -8px;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .site-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+        }
+
+        nav {
+            background: white;
+            padding: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+        }
+
+        .nav-button {
+            flex: 1;
+            min-width: 150px;
+            padding: 1rem 1.5rem;
+            background: white;
+            border: none;
+            color: #4a90e2;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-button:hover {
+            background: #f0f7ff;
+            border-bottom-color: #50c878;
+        }
+
+        .nav-button.active {
+            background: #f0f7ff;
+            border-bottom-color: #4a90e2;
+            color: #2c3e50;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, rgba(74,144,226,0.1) 0%, rgba(80,200,120,0.1) 100%);
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin: 0 0 1rem 0;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #5a6c7d;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(74,144,226,0.3);
+        }
+
+        .btn-secondary {
+            background: #50c878;
+            color: white !important;
+            border: 2px solid #50c878;
+        }
+
+        .btn-secondary:hover {
+            background: #3da860;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(80,200,120,0.3);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin: 0 0 2rem 0;
+            text-align: center;
+        }
+
+        .section-intro {
+            text-align: center;
+            color: #5a6c7d;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            line-height: 1.6;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            border-color: #4a90e2;
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .category-desc {
+            color: #5a6c7d;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .metiers-list {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .metiers-list.active {
+            display: block;
+        }
+
+        .metier-item {
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+
+        .metier-name {
+            font-weight: 600;
+            color: #4a90e2;
+            margin-bottom: 0.5rem;
+        }
+
+        .metier-description {
+            color: #5a6c7d;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .metier-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: #50c878;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .metier-link:hover {
+            text-decoration: underline;
+        }
+
+        .parcours-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .parcours-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin: 0 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .parcours-content {
+            color: #5a6c7d;
+            line-height: 1.7;
+        }
+
+        .parcours-content h3 {
+            color: #4a90e2;
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.75rem 0;
+        }
+
+        .parcours-content ul {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .parcours-content li {
+            margin: 0.5rem 0;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #4a90e2;
+        }
+
+        .resource-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0 0 0.75rem 0;
+        }
+
+        .resource-desc {
+            color: #5a6c7d;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #50c878;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            gap: 0.75rem;
+        }
+
+        .parcours-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .quiz-question {
+            display: none;
+        }
+
+        .quiz-question.active {
+            display: block;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            padding: 1.25rem 1.5rem;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            color: #2c3e50;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .quiz-option:hover {
+            background: #e3f2fd;
+            border-color: #4a90e2;
+            transform: translateX(8px);
+        }
+
+        .quiz-option.selected {
+            background: #4a90e2;
+            color: white;
+            border-color: #4a90e2;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: #4a90e2;
+            transform: scale(1.3);
+        }
+
+        .progress-dot.completed {
+            background: #50c878;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-button {
+                font-size: 0.85rem;
+                padding: 0.75rem 1rem;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <header>
+    <div class="header-content">
+     <div class="logo">
+      <div class="logo-circle">
+       O
+      </div>
+      <h1 class="site-title" id="siteTitle">Oriente moi!</h1>
+     </div>
+    </div>
+   </header>
+   <nav>
+    <div class="nav-content"><button class="nav-button active" data-page="accueil">🏠 Accueil</button> <button class="nav-button" data-page="interets">💡 Par centres d'intérêt</button> <button class="nav-button" data-page="domaines">🎯 Par domaines</button> <button class="nav-button" data-page="environnement">🌍 Par environnement</button> <button class="nav-button" data-page="parcours">🎓 Parcours scolaires</button> <button class="nav-button" data-page="ressources">📚 Ressources</button>
+    </div>
+   </nav>
+   <main><!-- Page Accueil -->
+    <div class="page active" id="accueil">
+     <div class="hero">
+      <h1 id="heroTitle">Trouve ta voie</h1>
+      <p id="heroSubtitle">Découvre ton orientation scolaire et professionnelle à partir de tes centres d'intérêt, de l'environnement de travail qui te correspond, ou explore directement les domaines et métiers qui t'intéressent.</p>
+      <div class="cta-buttons"><button class="btn-primary" id="primaryButton" onclick="navigateToInterets()">Commencer le questionnaire d'orientation</button> <button class="btn-secondary" id="secondaryButton" onclick="navigateToDomaines()">Explorer les domaines de métiers</button>
+      </div>
+     </div><!-- Questionnaire de positionnement rapide -->
+     <div style="background: white; padding: 2.5rem; border-radius: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto;">
+      <h2 style="text-align: center; color: #2c3e50; font-size: 2rem; margin: 0 0 1rem 0;">🎯 Positionnement rapide</h2>
+      <p style="text-align: center; color: #5a6c7d; margin-bottom: 2rem;">Réponds à ces 4 questions pour découvrir un métier qui pourrait te correspondre</p>
+      <div id="quiz-container"><!-- Question 1 -->
+       <div class="quiz-question active" id="question-1">
+        <h3 style="color: #4a90e2; font-size: 1.3rem; margin-bottom: 1.5rem;">1. Qu'est-ce qui te motive le plus ?</h3>
+        <div class="quiz-options"><button class="quiz-option" data-value="aider">Aider les autres et être utile</button> <button class="quiz-option" data-value="creer">Créer et innover</button> <button class="quiz-option" data-value="analyser">Analyser et résoudre des problèmes</button> <button class="quiz-option" data-value="organiser">Organiser et gérer</button>
+        </div>
+       </div><!-- Question 2 -->
+       <div class="quiz-question" id="question-2">
+        <h3 style="color: #4a90e2; font-size: 1.3rem; margin-bottom: 1.5rem;">2. Où préfères-tu travailler ?</h3>
+        <div class="quiz-options"><button class="quiz-option" data-value="exterieur">En extérieur, au grand air</button> <button class="quiz-option" data-value="bureau">Dans un bureau calme</button> <button class="quiz-option" data-value="labo">En laboratoire ou atelier</button> <button class="quiz-option" data-value="contact">Au contact du public</button>
+        </div>
+       </div><!-- Question 3 -->
+       <div class="quiz-question" id="question-3">
+        <h3 style="color: #4a90e2; font-size: 1.3rem; margin-bottom: 1.5rem;">3. Quelle matière préfères-tu à l'école ?</h3>
+        <div class="quiz-options"><button class="quiz-option" data-value="sciences">Sciences (SVT, Physique, Chimie)</button> <button class="quiz-option" data-value="maths">Mathématiques et logique</button> <button class="quiz-option" data-value="lettres">Français, langues, littérature</button> <button class="quiz-option" data-value="arts">Arts et créativité</button>
+        </div>
+       </div><!-- Question 4 -->
+       <div class="quiz-question" id="question-4">
+        <h3 style="color: #4a90e2; font-size: 1.3rem; margin-bottom: 1.5rem;">4. Tu te vois plutôt...</h3>
+        <div class="quiz-options"><button class="quiz-option" data-value="manuel">Travailler de tes mains</button> <button class="quiz-option" data-value="intellectuel">Réfléchir et étudier</button> <button class="quiz-option" data-value="relationnel">Échanger avec les gens</button> <button class="quiz-option" data-value="numerique">Travailler sur ordinateur</button>
+        </div>
+       </div><!-- Résultat -->
+       <div class="quiz-question" id="quiz-result">
+        <div style="text-align: center;">
+         <div style="font-size: 4rem; margin-bottom: 1rem;">
+          🎉
+         </div>
+         <h3 style="color: #50c878; font-size: 1.8rem; margin-bottom: 1rem;">Ton métier suggéré :</h3>
+         <div id="result-metier" style="font-size: 2rem; font-weight: 700; color: #4a90e2; margin-bottom: 1.5rem;"></div>
+         <div id="result-description" style="color: #5a6c7d; font-size: 1.1rem; line-height: 1.6; margin-bottom: 1rem; max-width: 600px; margin-left: auto; margin-right: auto;"></div>
+         <div id="result-diplome" style="color: #4a90e2; font-weight: 600; font-size: 1rem; margin-bottom: 2rem;"></div><button class="btn-primary" onclick="resetQuiz()" style="margin-right: 1rem;">Recommencer</button> <button class="btn-secondary" onclick="navigateToInterets()">Explorer d'autres métiers</button>
+        </div>
+       </div>
+      </div><!-- Indicateur de progression -->
+      <div id="quiz-progress" style="margin-top: 2rem; display: flex; gap: 0.5rem; justify-content: center;">
+       <div class="progress-dot active"></div>
+       <div class="progress-dot"></div>
+       <div class="progress-dot"></div>
+       <div class="progress-dot"></div>
+      </div>
+     </div>
+    </div><!-- Page Métiers par centres d'intérêt -->
+    <div class="page" id="interets">
+     <h2 class="section-title">Métiers par centres d'intérêt</h2>
+     <p class="section-intro">Clique sur une catégorie qui t'intéresse pour découvrir les métiers associés et les parcours pour y accéder.</p>
+     <div class="categories-grid" id="interetsGrid"></div>
+    </div><!-- Page Métiers par domaines -->
+    <div class="page" id="domaines">
+     <h2 class="section-title">Métiers par domaines d'activité</h2>
+     <p class="section-intro">Explore les différents domaines professionnels et découvre les métiers qui les composent.</p>
+     <div class="categories-grid" id="domainesGrid"></div>
+    </div><!-- Page Métiers par environnement -->
+    <div class="page" id="environnement">
+     <h2 class="section-title">Métiers par environnement de travail</h2>
+     <p class="section-intro">Choisis le type d'environnement dans lequel tu aimerais travailler.</p>
+     <div class="categories-grid" id="environnementGrid"></div>
+    </div><!-- Page Parcours scolaires -->
+    <div class="page" id="parcours">
+     <h2 class="section-title">Parcours scolaires en France</h2>
+     <p class="section-intro">Découvre les différents parcours d'orientation du collège à l'enseignement supérieur.</p>
+     <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 2rem;">
+      <h3 style="text-align: center; color: #2c3e50; margin-bottom: 2rem;">Schéma des parcours</h3>
+      <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 900px; margin: 0 auto;">
+       <div onclick="scrollToParcours('dnb')" class="parcours-card" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 1.5rem; border-radius: 10px; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; border-left: 5px solid #4a90e2;">
+        <div style="font-weight: 700; font-size: 1.2rem; color: #2c3e50; margin-bottom: 0.5rem;">
+         DNB - Diplôme National du Brevet
+        </div>
+        <div style="color: #5a6c7d; font-size: 0.95rem;">
+         Fin de 3ème - Collège
+        </div>
+       </div>
+       <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <div onclick="scrollToParcours('bac-general')" class="parcours-card" style="flex: 1; min-width: 250px; background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 1.5rem; border-radius: 10px; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; border-left: 5px solid #50c878;">
+         <div style="font-weight: 700; font-size: 1.1rem; color: #2c3e50; margin-bottom: 0.5rem;">
+          Bac Général
+         </div>
+         <div style="color: #5a6c7d; font-size: 0.9rem;">
+          3 ans après la 3ème
+         </div>
+        </div>
+        <div onclick="scrollToParcours('bac-techno')" class="parcours-card" style="flex: 1; min-width: 250px; background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); padding: 1.5rem; border-radius: 10px; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; border-left: 5px solid #ff9800;">
+         <div style="font-weight: 700; font-size: 1.1rem; color: #2c3e50; margin-bottom: 0.5rem;">
+          Bac Technologique
+         </div>
+         <div style="color: #5a6c7d; font-size: 0.9rem;">
+          3 ans après la 3ème
+         </div>
+        </div>
+        <div onclick="scrollToParcours('bac-pro')" class="parcours-card" style="flex: 1; min-width: 250px; background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); padding: 1.5rem; border-radius: 10px; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; border-left: 5px solid #e91e63;">
+         <div style="font-weight: 700; font-size: 1.1rem; color: #2c3e50; margin-bottom: 0.5rem;">
+          Bac Professionnel
+         </div>
+         <div style="color: #5a6c7d; font-size: 0.9rem;">
+          3 ans après la 3ème
+         </div>
+        </div>
+       </div>
+       <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <div onclick="scrollToParcours('bts-but')" class="parcours-card" style="flex: 1; min-width: 280px; background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 1.5rem; border-radius: 10px; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; border-left: 5px solid #9c27b0;">
+         <div style="font-weight: 700; font-size: 1.1rem; color: #2c3e50; margin-bottom: 0.5rem;">
+          BTS / BUT
+         </div>
+         <div style="color: #5a6c7d; font-size: 0.9rem;">
+          Bac+2/3 - Études courtes
+         </div>
+        </div>
+        <div onclick="scrollToParcours('licence')" class="parcours-card" style="flex: 1; min-width: 280px; background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%); padding: 1.5rem; border-radius: 10px; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; border-left: 5px solid #009688;">
+         <div style="font-weight: 700; font-size: 1.1rem; color: #2c3e50; margin-bottom: 0.5rem;">
+          Licence
+         </div>
+         <div style="color: #5a6c7d; font-size: 0.9rem;">
+          Bac+3 - Université
+         </div>
+        </div>
+       </div>
+       <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <div onclick="scrollToParcours('master')" class="parcours-card" style="flex: 1; min-width: 280px; background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%); padding: 1.5rem; border-radius: 10px; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; border-left: 5px solid #3f51b5;">
+         <div style="font-weight: 700; font-size: 1.1rem; color: #2c3e50; margin-bottom: 0.5rem;">
+          Master
+         </div>
+         <div style="color: #5a6c7d; font-size: 0.9rem;">
+          Bac+5 - Université
+         </div>
+        </div>
+        <div onclick="scrollToParcours('autres')" class="parcours-card" style="flex: 1; min-width: 280px; background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%); padding: 1.5rem; border-radius: 10px; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; border-left: 5px solid #fbc02d;">
+         <div style="font-weight: 700; font-size: 1.1rem; color: #2c3e50; margin-bottom: 0.5rem;">
+          Autres voies
+         </div>
+         <div style="color: #5a6c7d; font-size: 0.9rem;">
+          Grandes écoles, formations spécialisées
+         </div>
+        </div>
+       </div>
+      </div>
+      <p style="text-align: center; color: #5a6c7d; margin-top: 1.5rem; font-size: 0.95rem;">Clique sur un diplôme pour voir les détails</p>
+     </div>
+     <div class="parcours-section" id="dnb-section">
+      <h3 class="parcours-title">📋 Le Diplôme National du Brevet (DNB)</h3>
+      <div class="parcours-content">
+       <p>Premier diplôme scolaire obtenu en fin de 3ème, le DNB évalue les connaissances et compétences acquises au collège. Il ne conditionne pas le passage en seconde mais représente une étape importante dans le parcours scolaire.</p>
+      </div>
+     </div>
+     <div class="parcours-section" id="bac-general-section">
+      <h3 class="parcours-title">🎓 Le Baccalauréat Général</h3>
+      <div class="parcours-content">
+       <p><strong>Durée :</strong> 3 ans après la 3ème (seconde, première, terminale)</p>
+       <p>Le bac général propose un enseignement théorique et général. Les élèves choisissent 3 spécialités en première (parmi 13 possibles) puis en conservent 2 en terminale.</p>
+       <h3>Principales spécialités :</h3>
+       <ul>
+        <li>Mathématiques</li>
+        <li>Physique-chimie</li>
+        <li>Sciences de la vie et de la Terre (SVT)</li>
+        <li>Sciences économiques et sociales (SES)</li>
+        <li>Histoire-géographie, géopolitique et sciences politiques</li>
+        <li>Humanités, littérature et philosophie</li>
+        <li>Langues, littératures et cultures étrangères</li>
+        <li>Arts</li>
+        <li>Numérique et sciences informatiques (NSI)</li>
+       </ul>
+       <p><strong>Débouchés :</strong> Études longues à l'université (licence, master), classes préparatoires, écoles d'ingénieurs, écoles de commerce, sciences politiques, etc.</p>
+      </div>
+     </div>
+     <div class="parcours-section" id="bac-techno-section">
+      <h3 class="parcours-title">⚙️ Le Baccalauréat Technologique</h3>
+      <div class="parcours-content">
+       <p><strong>Durée :</strong> 3 ans après la 3ème</p>
+       <p>Le bac technologique associe culture générale et enseignements technologiques dans un domaine spécifique. Il prépare davantage à la poursuite d'études qu'à l'insertion professionnelle immédiate.</p>
+       <h3>Principales séries :</h3>
+       <ul>
+        <li><strong>STI2D</strong> - Sciences et Technologies de l'Industrie et du Développement Durable</li>
+        <li><strong>STL</strong> - Sciences et Technologies de Laboratoire</li>
+        <li><strong>ST2S</strong> - Sciences et Technologies de la Santé et du Social</li>
+        <li><strong>STMG</strong> - Sciences et Technologies du Management et de la Gestion</li>
+        <li><strong>STHR</strong> - Sciences et Technologies de l'Hôtellerie et de la Restauration</li>
+        <li><strong>STD2A</strong> - Sciences et Technologies du Design et des Arts Appliqués</li>
+        <li><strong>S2TMD</strong> - Sciences et Techniques du Théâtre, de la Musique et de la Danse</li>
+       </ul>
+       <p><strong>Débouchés :</strong> BTS, BUT, écoles spécialisées dans le domaine choisi, puis éventuellement licence professionnelle ou écoles d'ingénieurs.</p>
+      </div>
+     </div>
+     <div class="parcours-section" id="bac-pro-section">
+      <h3 class="parcours-title">🔧 Le Baccalauréat Professionnel</h3>
+      <div class="parcours-content">
+       <p><strong>Durée :</strong> 3 ans après la 3ème (ou 2 ans après un CAP)</p>
+       <p>Le bac professionnel prépare à l'entrée dans la vie active tout en permettant la poursuite d'études. La formation alterne cours théoriques et périodes de stage en entreprise (22 semaines sur 3 ans).</p>
+       <h3>Exemples de familles de spécialités :</h3>
+       <ul>
+        <li>Commerce, vente</li>
+        <li>Électricité, électronique</li>
+        <li>Bâtiment, travaux publics</li>
+        <li>Mécanique, automatismes</li>
+        <li>Santé, social</li>
+        <li>Hôtellerie, restauration</li>
+        <li>Agriculture, agroalimentaire</li>
+       </ul>
+       <p><strong>Débouchés :</strong> Insertion professionnelle directe, ou poursuite d'études en BTS, parfois en BUT.</p>
+      </div>
+     </div>
+     <div class="parcours-section" id="bts-but-section">
+      <h3 class="parcours-title">🎯 BTS et BUT - Études supérieures courtes</h3>
+      <div class="parcours-content">
+       <p><strong>BTS (Brevet de Technicien Supérieur)</strong></p>
+       <ul>
+        <li>Durée : 2 ans après le bac</li>
+        <li>Formation professionnalisante avec stages</li>
+        <li>Plus de 140 spécialités dans tous les secteurs</li>
+        <li>Permet une insertion rapide ou une poursuite en licence pro</li>
+       </ul>
+       <p><strong>BUT (Bachelor Universitaire de Technologie)</strong></p>
+       <ul>
+        <li>Durée : 3 ans après le bac</li>
+        <li>Formation universitaire professionnalisante</li>
+        <li>24 spécialités dans les domaines industriels et tertiaires</li>
+        <li>Permet insertion professionnelle ou poursuite en master</li>
+       </ul>
+       <p><strong>Secteurs :</strong> Informatique, commerce, gestion, industrie, santé, communication, tourisme, arts appliqués, etc.</p>
+      </div>
+     </div>
+     <div class="parcours-section" id="licence-section">
+      <h3 class="parcours-title">📚 La Licence - Bac +3</h3>
+      <div class="parcours-content">
+       <p><strong>Durée :</strong> 3 ans après le bac</p>
+       <p>La licence universitaire offre une formation généraliste et théorique dans un domaine. Elle constitue le premier niveau du système LMD (Licence-Master-Doctorat).</p>
+       <h3>Principaux domaines :</h3>
+       <ul>
+        <li>Lettres, langues, arts</li>
+        <li>Sciences humaines et sociales</li>
+        <li>Droit, économie, gestion</li>
+        <li>Sciences et technologies</li>
+        <li>Santé</li>
+       </ul>
+       <p>La licence permet de poursuivre en master ou licence professionnelle, ou d'intégrer certains concours de la fonction publique.</p>
+      </div>
+     </div>
+     <div class="parcours-section" id="master-section">
+      <h3 class="parcours-title">🎓 Le Master - Bac +5</h3>
+      <div class="parcours-content">
+       <p><strong>Durée :</strong> 2 ans après la licence (5 ans après le bac)</p>
+       <p>Le master approfondit les connaissances dans une spécialité et prépare soit à l'insertion professionnelle (master professionnel) soit à la recherche (master recherche).</p>
+       <p><strong>Débouchés :</strong> Postes de cadres, métiers spécialisés, enseignement, recherche, expertise dans un domaine.</p>
+       <p>Exemples : Master en droit, management, ingénierie, psychologie, enseignement, communication, etc.</p>
+      </div>
+     </div>
+     <div class="parcours-section" id="autres-section">
+      <h3 class="parcours-title">🏫 Autres voies d'études supérieures</h3>
+      <div class="parcours-content">
+       <ul>
+        <li><strong>Classes préparatoires aux grandes écoles (CPGE)</strong> - 2 ans de préparation intensive aux concours des grandes écoles</li>
+        <li><strong>Écoles d'ingénieurs</strong> - 5 ans après le bac (ou 3 ans après prépa/licence)</li>
+        <li><strong>Écoles de commerce</strong> - Accessibles après prépa, bac ou bac+2/3</li>
+        <li><strong>Écoles spécialisées</strong> - Art, architecture, social, paramédical, etc.</li>
+        <li><strong>Formations en alternance</strong> - Contrat d'apprentissage ou de professionnalisation</li>
+       </ul>
+      </div>
+     </div>
+    </div><!-- Page Ressources -->
+    <div class="page" id="ressources">
+     <h2 class="section-title">Ressources utiles</h2>
+     <p class="section-intro">Retrouve ici les meilleures ressources pour t'accompagner dans ton orientation.</p>
+     <div class="resource-card">
+      <h3 class="resource-title">📍 Trouver une orientation près de chez moi</h3>
+      <p class="resource-desc">Localise les centres d'information et d'orientation, les événements et les ressources disponibles dans ta région.</p><a href="https://www.onisep.fr/pres-de-chez-vous" target="_blank" rel="noopener noreferrer" class="resource-link">Trouver près de chez moi →</a>
+     </div>
+     <div class="resource-card">
+      <h3 class="resource-title">🌐 Site officiel de l'ONISEP</h3>
+      <p class="resource-desc">Le site de référence pour l'orientation en France. Retrouve toutes les informations sur les métiers, les formations et les parcours scolaires.</p><a href="https://www.onisep.fr" target="_blank" rel="noopener noreferrer" class="resource-link">Visiter le site →</a>
+     </div>
+     <div class="resource-card">
+      <h3 class="resource-title">💼 Fiches métiers ONISEP</h3>
+      <p class="resource-desc">Plus de 700 fiches métiers détaillées avec les formations, les débouchés et les témoignages de professionnels.</p><a href="https://www.onisep.fr/decouvrir-les-metiers" target="_blank" rel="noopener noreferrer" class="resource-link">Découvrir les métiers →</a>
+     </div>
+     <div class="resource-card">
+      <h3 class="resource-title">🎓 Formations et diplômes</h3>
+      <p class="resource-desc">Toutes les informations sur les diplômes du CAP au doctorat, les établissements et les modalités d'admission.</p><a href="https://www.onisep.fr/choisir-mes-etudes" target="_blank" rel="noopener noreferrer" class="resource-link">Explorer les formations →</a>
+     </div>
+    </div>
+   </main>
+   <footer>
+    <p>© 2025 julien.vanscoor@ac-reims.fr - Site d'orientation scolaire et professionnelle</p>
+    <p>Ressources principales : ONISEP (Office National d'Information Sur les Enseignements et les Professions) - Génération d'une partie du code par Perplexity et Claude.ai, complété et modifié ensuite.</p>
+   </footer>
+  </div>
+  <script>
+        const defaultConfig = {
+            site_title: "Oriente moi!",
+            hero_title: "Trouve ta voie",
+            hero_subtitle: "Découvre ton orientation scolaire et professionnelle à partir de tes centres d'intérêt, de l'environnement de travail qui te correspond, ou explore directement les domaines et métiers qui t'intéressent.",
+            primary_button: "Tu connais tes centres d'intérêt ?",
+            secondary_button: "Explorer les domaines de métiers",
+            primary_color: "#4a90e2",
+            secondary_color: "#50c878",
+            background_color: "#f8f9fa",
+            text_color: "#2c3e50",
+            accent_color: "#ffffff"
+        };
+
+        const interetsData = [
+            {
+                icon: "",
+                title: "Nature et environnement",
+                desc: "Tu aimes être en extérieur et protéger la planète",
+                metiers: [
+                    { name: "Paysagiste", desc: "Conçoit et aménage des espaces verts pour embellir les lieux de vie.", diplome: "Bac pro Aménagements paysagers ou BTS Aménagements paysagers" },
+                    { name: "Garde forestier", desc: "Protège et surveille les forêts, sensibilise le public à l'environnement.", diplome: "Bac pro Forêt ou BTSA Gestion forestière" },
+                    { name: "Ingénieur en environnement", desc: "Développe des solutions pour réduire la pollution et préserver les ressources.", diplome: "Bac+5 : Master ou diplôme d'ingénieur en environnement" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Sciences et recherche",
+                desc: "Tu es curieux et aimes comprendre comment les choses fonctionnent",
+                metiers: [
+                    { name: "Chercheur en biologie", desc: "Étudie les organismes vivants pour faire avancer la connaissance scientifique.", diplome: "Bac+8 : Doctorat en biologie" },
+                    { name: "Technicien de laboratoire", desc: "Réalise des analyses et des expériences pour des projets de recherche.", diplome: "Bac+2 : BTS ou BUT en analyses de biologie médicale" },
+                    { name: "Pharmacien", desc: "Prépare et délivre des médicaments, conseille les patients sur leur santé.", diplome: "Bac+6 : Diplôme d'État de docteur en pharmacie" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Soin aux autres",
+                desc: "Tu veux aider les gens et prendre soin d'eux",
+                metiers: [
+                    { name: "Infirmier", desc: "Soigne les patients et les accompagne au quotidien dans les hôpitaux ou à domicile.", diplome: "Bac+3 : Diplôme d'État d'infirmier (DEI)" },
+                    { name: "Aide-soignant", desc: "Assiste les personnes dans les gestes de la vie quotidienne et veille à leur confort.", diplome: "Diplôme d'État d'aide-soignant (DEAS), accessible sans le bac" },
+                    { name: "Médecin généraliste", desc: "Diagnostique et traite les maladies, oriente vers des spécialistes si besoin.", diplome: "Bac+9 minimum : Diplôme d'État de docteur en médecine" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Technologie et numérique",
+                desc: "Tu es passionné par les ordinateurs et les nouvelles technologies",
+                metiers: [
+                    { name: "Développeur web", desc: "Crée des sites internet et des applications en écrivant du code informatique.", diplome: "Bac+2/3 : BTS, BUT ou licence informatique" },
+                    { name: "Technicien réseau", desc: "Installe et maintient les systèmes informatiques et les réseaux d'entreprise.", diplome: "Bac+2 : BTS ou BUT réseaux et télécommunications" },
+                    { name: "Data analyst", desc: "Analyse de grandes quantités de données pour aider les entreprises à prendre des décisions.", diplome: "Bac+3/5 : Licence ou master en statistiques, informatique" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Arts et création",
+                desc: "Tu aimes créer, dessiner et exprimer ta créativité",
+                metiers: [
+                    { name: "Graphiste", desc: "Conçoit des visuels pour la communication : logos, affiches, sites web.", diplome: "Bac+2/3 : BTS Design graphique ou DN MADE" },
+                    { name: "Architecte d'intérieur", desc: "Aménage et décore les espaces intérieurs pour les rendre fonctionnels et esthétiques.", diplome: "Bac+3/5 : DN MADE ou Diplôme d'école spécialisée" },
+                    { name: "Designer produit", desc: "Imagine l'apparence et l'ergonomie d'objets du quotidien.", diplome: "Bac+3/5 : DN MADE ou diplôme d'école de design" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Sport et mouvement",
+                desc: "Tu es dynamique et tu aimes bouger",
+                metiers: [
+                    { name: "Professeur d'EPS", desc: "Enseigne le sport au collège et au lycée, organise des activités physiques.", diplome: "Bac+5 : Master MEEF + concours (CAPEPS)" },
+                    { name: "Coach sportif", desc: "Accompagne des personnes dans leur pratique sportive et leur remise en forme.", diplome: "Bac+2/3 : BPJEPS, Licence STAPS" },
+                    { name: "Kinésithérapeute", desc: "Aide les patients à retrouver leurs capacités motrices après une blessure ou une maladie.", diplome: "Bac+5 : Diplôme d'État de masseur-kinésithérapeute" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Justice et droit",
+                desc: "Tu défends les valeurs de justice et d'équité",
+                metiers: [
+                    { name: "Avocat", desc: "Défend les int������rêts de ses clients devant les tribunaux et les conseille juridiquement.", diplome: "Bac+5 : Master en droit + CAPA (Certificat d'Aptitude)" },
+                    { name: "Notaire", desc: "Authentifie des actes juridiques comme les ventes immobilières ou les successions.", diplome: "Bac+5 : Master en droit notarial + stage" },
+                    { name: "Greffier", desc: "Assiste les magistrats et assure le suivi administratif des dossiers judiciaires.", diplome: "Bac+2 minimum + concours de la fonction publique" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Commerce et vente",
+                desc: "Tu aimes le contact avec les clients et la négociation",
+                metiers: [
+                    { name: "Vendeur conseil", desc: "Accueille les clients, les conseille et réalise des ventes en magasin.", diplome: "CAP ou Bac pro Commerce" },
+                    { name: "Commercial", desc: "Prospecte de nouveaux clients et développe les ventes d'une entreprise.", diplome: "Bac+2/3 : BTS ou BUT commercial" },
+                    { name: "Chef de produit", desc: "Définit la stratégie marketing d'un produit de sa conception à sa commercialisation.", diplome: "Bac+5 : Master marketing ou école de commerce" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Communication et médias",
+                desc: "Tu aimes informer, communiquer et créer du contenu",
+                metiers: [
+                    { name: "Journaliste", desc: "Recueille et diffuse l'information auprès du public via différents médias.", diplome: "Bac+3/5 : Licence ou Master en journalisme, école reconnue" },
+                    { name: "Community manager", desc: "Anime les réseaux sociaux d'une entreprise et gère sa présence en ligne.", diplome: "Bac+2/3 : BTS Communication ou BUT MMI" },
+                    { name: "Chargé de communication", desc: "Élabore des stratégies pour promouvoir l'image d'une organisation.", diplome: "Bac+3/5 : Licence ou Master en communication" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Bâtiment et construction",
+                desc: "Tu aimes construire et travailler de tes mains",
+                metiers: [
+                    { name: "Maçon", desc: "Construit les structures en béton et en pierre des bâtiments.", diplome: "CAP ou Bac pro Maçonnerie" },
+                    { name: "Électricien", desc: "Installe et entretient les systèmes électriques dans les bâtiments.", diplome: "CAP ou Bac pro Électricité" },
+                    { name: "Architecte", desc: "Conçoit les plans des bâtiments et coordonne leur construction.", diplome: "Bac+5 : Diplôme d'État d'architecte (DEA)" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Cuisine et gastronomie",
+                desc: "Tu adores cuisiner et faire plaisir par la nourriture",
+                metiers: [
+                    { name: "Cuisinier", desc: "Prépare des plats dans un restaurant, une cantine ou un traiteur.", diplome: "CAP Cuisine ou Bac pro Cuisine" },
+                    { name: "Pâtissier", desc: "Réalise des gâteaux, viennoiseries et desserts avec créativité.", diplome: "CAP Pâtissier ou Bac pro Boulanger-pâtissier" },
+                    { name: "Chef de cuisine", desc: "Dirige une équipe en cuisine et crée les menus d'un établissement.", diplome: "CAP + expérience ou BTS Hôtellerie-restauration" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Mécanique et industrie",
+                desc: "Tu es intéressé par les machines et les systèmes techniques",
+                metiers: [
+                    { name: "Mécanicien auto", desc: "Répare et entretient les véhicules automobiles.", diplome: "CAP ou Bac pro Maintenance des véhicules" },
+                    { name: "Technicien de maintenance", desc: "Assure le bon fonctionnement des machines dans l'industrie.", diplome: "Bac pro ou BTS Maintenance des systèmes" },
+                    { name: "Ingénieur mécanique", desc: "Conçoit et améliore des systèmes mécaniques complexes.", diplome: "Bac+5 : Diplôme d'ingénieur en mécanique" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Enfance et éducation",
+                desc: "Tu aimes travailler avec les enfants et les accompagner",
+                metiers: [
+                    { name: "Professeur des écoles", desc: "Enseigne toutes les matières à des enfants de maternelle et primaire.", diplome: "Bac+5 : Master MEEF + concours (CRPE)" },
+                    { name: "Éducateur de jeunes enfants", desc: "Accompagne le développement et l'éveil des tout-petits en crèche.", diplome: "Bac+3 : Diplôme d'État d'éducateur de jeunes enfants" },
+                    { name: "Animateur socioculturel", desc: "Organise des activités de loisirs pour les enfants et les jeunes.", diplome: "BAFA ou BPJEPS Animation sociale" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Voyages et tourisme",
+                desc: "Tu rêves de découvrir le monde et de faire voyager les autres",
+                metiers: [
+                    { name: "Guide touristique", desc: "Fait découvrir des lieux historiques et culturels aux visiteurs.", diplome: "Bac+2/3 : BTS Tourisme ou Licence tourisme" },
+                    { name: "Agent de voyage", desc: "Conseille les clients et organise leurs séjours et déplacements.", diplome: "Bac+2 : BTS Tourisme" },
+                    { name: "Hôtelier", desc: "Dirige un établissement hôtelier et veille au confort des clients.", diplome: "Bac+2/5 : BTS ou Master hôtellerie-restauration" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Finance et gestion",
+                desc: "Tu es rigoureux et tu aimes les chiffres",
+                metiers: [
+                    { name: "Comptable", desc: "Tient les comptes d'une entreprise et établit les bilans financiers.", diplome: "Bac+2 : BTS Comptabilité et gestion ou DCG" },
+                    { name: "Contrôleur de gestion", desc: "Analyse les performances financières et aide à la prise de décision.", diplome: "Bac+5 : Master contrôle de gestion ou école de commerce" },
+                    { name: "Conseiller financier", desc: "Accompagne les particuliers et entreprises dans la gestion de leur argent.", diplome: "Bac+2/5 : BTS Banque ou Master finance" }
+                ]
+            }
+        ];
+
+        const domainesData = [
+            {
+                icon: "",
+                title: "Industrie",
+                desc: "Secteur de la production et de la transformation de biens",
+                metiers: [
+                    { name: "Technicien qualité", desc: "Contrôle la conformité des produits fabriqués selon les normes.", diplome: "Bac+2 : BTS ou BUT qualité, logistique industrielle" },
+                    { name: "Opérateur de production", desc: "Supervise les machines de fabrication dans une usine.", diplome: "CAP ou Bac pro Production industrielle" },
+                    { name: "Ingénieur process", desc: "Optimise les méthodes de production industrielle.", diplome: "Bac+5 : Diplôme d'ingénieur industriel" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Santé",
+                desc: "Soins, prévention et bien-être des personnes",
+                metiers: [
+                    { name: "Médecin spécialiste", desc: "Diagnostique et traite les maladies dans un domaine précis (cardiologie, pédiatrie...).", diplome: "Bac+10 minimum : Doctorat en médecine + spécialité" },
+                    { name: "Sage-femme", desc: "Accompagne les femmes enceintes et réalise les accouchements.", diplome: "Bac+5 : Diplôme d'État de sage-femme" },
+                    { name: "Manipulateur radio", desc: "Réalise des examens d'imagerie médicale pour aider au diagnostic.", diplome: "Bac+3 : Diplôme d'État de manipulateur en électroradiologie" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Environnement",
+                desc: "Protection et gestion des ressources naturelles",
+                metiers: [
+                    { name: "Écologue", desc: "Étudie les écosystèmes et propose des solutions pour les préserver.", diplome: "Bac+5 : Master en écologie" },
+                    { name: "Gestionnaire de déchets", desc: "Organise la collecte, le tri et le recyclage des déchets.", diplome: "Bac+2/3 : BTS ou Licence professionnelle gestion des déchets" },
+                    { name: "Technicien en traitement de l'eau", desc: "Assure la qualité de l'eau potable et le traitement des eaux usées.", diplome: "Bac+2 : BTS Métiers de l'eau" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Éducation",
+                desc: "Enseignement et formation",
+                metiers: [
+                    { name: "Professeur de collège/lycée", desc: "Enseigne une matière spécifique aux adolescents.", diplome: "Bac+5 : Master + concours (CAPES ou agrégation)" },
+                    { name: "Formateur pour adultes", desc: "Transmet des compétences professionnelles en formation continue.", diplome: "Bac+3/5 : Licence ou Master + expérience professionnelle" },
+                    { name: "Conseiller d'orientation", desc: "Aide les jeunes à construire leur projet professionnel.", diplome: "Bac+5 : Master psychologie + concours (PsyEN)" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Informatique",
+                desc: "Développement, systèmes et cybersécurité",
+                metiers: [
+                    { name: "Développeur d'applications mobiles", desc: "Crée des applications pour smartphones et tablettes.", diplome: "Bac+2/5 : BTS, BUT ou Master informatique" },
+                    { name: "Administrateur systèmes", desc: "Gère les serveurs et l'infrastructure informatique d'une entreprise.", diplome: "Bac+2/3 : BTS, BUT ou Licence informatique" },
+                    { name: "Expert en cybersécurité", desc: "Protège les systèmes informatiques contre les cyberattaques.", diplome: "Bac+5 : Master cybersécurité ou école d'ingénieur" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Bâtiment",
+                desc: "Construction et rénovation",
+                metiers: [
+                    { name: "Conducteur de travaux", desc: "Coordonne les équipes sur un chantier et veille au respect des délais.", diplome: "Bac+2/5 : BTS Bâtiment ou diplôme d'ingénieur" },
+                    { name: "Plombier", desc: "Installe et répare les systèmes de plomberie et de chauffage.", diplome: "CAP ou Bac pro Installateur thermique et sanitaire" },
+                    { name: "Ingénieur en génie civil", desc: "Conçoit les infrastructures comme les ponts, routes et bâtiments.", diplome: "Bac+5 : Diplôme d'ingénieur génie civil" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Agriculture",
+                desc: "Production agricole et élevage",
+                metiers: [
+                    { name: "Agriculteur", desc: "Cultive la terre et élève des animaux pour produire de la nourriture.", diplome: "Bac pro Conduite d'exploitation agricole ou BTSA" },
+                    { name: "Technicien agricole", desc: "Conseille les agriculteurs sur les techniques de production.", diplome: "Bac+2 : BTSA Productions animales ou végétales" },
+                    { name: "Ingénieur agronome", desc: "Développe de nouvelles méthodes pour améliorer les rendements agricoles.", diplome: "Bac+5 : Diplôme d'ingénieur agronome" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Commerce",
+                desc: "Achat, vente et distribution",
+                metiers: [
+                    { name: "Acheteur", desc: "Négocie et achète les produits que l'entreprise va revendre.", diplome: "Bac+2/5 : BTS, BUT ou Master commerce" },
+                    { name: "Responsable de magasin", desc: "Gère une équipe de vendeurs et pilote les ventes d'un point de vente.", diplome: "Bac+2/3 : BTS Management commercial ou Licence" },
+                    { name: "Category manager", desc: "Définit la stratégie commerciale pour une catégorie de produits.", diplome: "Bac+5 : Master marketing ou école de commerce" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Transport et logistique",
+                desc: "Déplacement de personnes et de marchandises",
+                metiers: [
+                    { name: "Logisticien", desc: "Organise le stockage et l'acheminement des marchandises.", diplome: "Bac+2/5 : BTS, BUT ou Master logistique" },
+                    { name: "Conducteur routier", desc: "Transporte des marchandises sur de longues distances.", diplome: "Permis C + FIMO (Formation Initiale Minimale Obligatoire)" },
+                    { name: "Contrôleur a��rien", desc: "Supervise le trafic aérien pour assurer la sécurité des vols.", diplome: "Bac+2 minimum + concours ENAC (très sélectif)" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Culture et spectacle",
+                desc: "Arts vivants et divertissement",
+                metiers: [
+                    { name: "Comédien", desc: "Joue des rôles au théâtre, au cinéma ou à la télévision.", diplome: "Formation en école de théâtre (conservatoire, cours privés)" },
+                    { name: "Régisseur de spectacle", desc: "Coordonne les aspects techniques d'un événement culturel.", diplome: "Bac+2/3 : BTS ou Licence spectacle vivant" },
+                    { name: "Bibliothécaire", desc: "Gère les collections de livres et accueille le public en bibliothèque.", diplome: "Bac+3 minimum : Licence + concours fonction publique" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Énergie",
+                desc: "Production et distribution d'énergie",
+                metiers: [
+                    { name: "Technicien en énergies renouvelables", desc: "Installe et entretient des panneaux solaires ou des éoliennes.", diplome: "Bac+2 : BTS Électrotechnique ou Énergies renouvelables" },
+                    { name: "Ingénieur nucléaire", desc: "Travaille sur la production d'énergie dans les centrales nucléaires.", diplome: "Bac+5 : Diplôme d'ingénieur spécialisé nucléaire" },
+                    { name: "Électrotechnicien", desc: "Maintient les installations électriques industrielles.", diplome: "Bac pro ou BTS Électrotechnique" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Ressources humaines",
+                desc: "Gestion du personnel et recrutement",
+                metiers: [
+                    { name: "Recruteur", desc: "Recherche et sélectionne les candidats pour pourvoir des postes.", diplome: "Bac+3/5 : Licence ou Master RH" },
+                    { name: "Responsable formation", desc: "Organise le développement des compétences des employés.", diplome: "Bac+5 : Master Ressources Humaines" },
+                    { name: "Gestionnaire de paie", desc: "Calcule et établit les bulletins de salaire des employés.", diplome: "Bac+2 : BTS Gestion de la PME ou Licence pro paie" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Recherche et développement",
+                desc: "Innovation et création de nouveaux produits",
+                metiers: [
+                    { name: "Chercheur en chimie", desc: "Développe de nouvelles molécules et matériaux en laboratoire.", diplome: "Bac+8 : Doctorat en chimie" },
+                    { name: "Ingénieur R&D", desc: "Conçoit et teste de nouveaux produits ou technologies.", diplome: "Bac+5 : Diplôme d'ingénieur" },
+                    { name: "Technicien d'essais", desc: "Réalise des tests pour valider le bon fonctionnement des prototypes.", diplome: "Bac+2 : BTS ou BUT mesures physiques, industriel" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Audiovisuel",
+                desc: "Production de contenus vidéo et audio",
+                metiers: [
+                    { name: "Monteur vidéo", desc: "Assemble et édite les images pour créer un film ou une vidéo.", diplome: "Bac+2/3 : BTS Audiovisuel ou école spécialisée" },
+                    { name: "Cadreur", desc: "Filme les scènes pour le cinéma, la télévision ou les événements.", diplome: "Bac+2/3 : BTS Audiovisuel option image" },
+                    { name: "Ingénieur du son", desc: "Enregistre et mixe le son pour des productions audiovisuelles.", diplome: "Bac+2/3 : BTS Audiovisuel option son ou école spécialisée" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Fonction publique",
+                desc: "Services publics et administration",
+                metiers: [
+                    { name: "Attaché territorial", desc: "Participe à la gestion administrative d'une collectivité locale.", diplome: "Bac+3 minimum + concours de la fonction publique" },
+                    { name: "Policier", desc: "Assure la sécurité publique et fait respecter la loi.", diplome: "Bac minimum + concours Police Nationale" },
+                    { name: "Agent administratif", desc: "Gère les dossiers et l'accueil du public dans les services publics.", diplome: "Bac ou BTS + concours fonction publique catégorie C ou B" }
+                ]
+            }
+        ];
+
+        const environnementData = [
+            {
+                icon: "",
+                title: "Travail en extérieur",
+                desc: "Pour ceux qui aiment le grand air",
+                metiers: [
+                    { name: "Agent d'entretien des espaces verts", desc: "Entretient les parcs, jardins et espaces publics en plein air.", diplome: "CAP ou Bac pro Aménagements paysagers" },
+                    { name: "Moniteur de sport outdoor", desc: "Encadre des activités sportives en pleine nature (escalade, kayak...).", diplome: "BPJEPS Activités physiques pour tous ou spécialité" },
+                    { name: "Géomètre-topographe", desc: "Mesure et cartographie les terrains directement sur le terrain.", diplome: "Bac+2/3 : BTS Géomètre-topographe ou Licence pro" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Travail de bureau",
+                desc: "Pour ceux qui préfèrent un environnement calme",
+                metiers: [
+                    { name: "Assistant administratif", desc: "Gère les tâches administratives et organisationnelles dans un bureau.", diplome: "Bac ou Bac+2 : BTS Gestion de la PME" },
+                    { name: "Analyste financier", desc: "Étudie les données économiques et conseille sur les investissements.", diplome: "Bac+5 : Master finance ou école de commerce" },
+                    { name: "Rédacteur web", desc: "Écrit des contenus pour des sites internet depuis son bureau.", diplome: "Bac+2/3 : BTS Communication ou Licence lettres/journalisme" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Travail en laboratoire",
+                desc: "Pour les passionnés de science et d'expérimentation",
+                metiers: [
+                    { name: "Laborantin", desc: "Réalise des analyses biologiques ou chimiques en laboratoire médical.", diplome: "Bac+2 : BTS Analyses de biologie médicale ou BUT" },
+                    { name: "Chercheur en biotechnologie", desc: "Mène des recherches scientifiques dans un laboratoire spécialisé.", diplome: "Bac+8 : Doctorat en biotechnologie" },
+                    { name: "Préparateur en pharmacie", desc: "Prépare et contrôle les médicaments dans le laboratoire d'une pharmacie.", diplome: "Bac : Brevet professionnel Préparateur en pharmacie" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Travail en équipe avec le public",
+                desc: "Pour ceux qui aiment le contact humain",
+                metiers: [
+                    { name: "Serveur en restauration", desc: "Accueille et sert les clients dans un restaurant.", diplome: "CAP Commercialisation et services en hôtel-café-restaurant" },
+                    { name: "Conseiller clientèle", desc: "Répond aux questions et résout les problèmes des clients en magasin ou par téléphone.", diplome: "Bac+2 : BTS Management commercial opérationnel ou Banque" },
+                    { name: "Animateur social", desc: "Organise des activités pour différents publics dans des centres sociaux.", diplome: "BPJEPS Animation sociale ou Diplôme d'État (DE)" }
+                ]
+            },
+            {
+                icon: "",
+                title: "Travail manuel et technique",
+                desc: "Pour ceux qui aiment créer avec leurs mains",
+                metiers: [
+                    { name: "Menuisier", desc: "Fabrique et installe des meubles et aménagements en bois.", diplome: "CAP ou Bac pro Menuiserie" },
+                    { name: "Carrossier", desc: "Répare et repeint la carrosserie des véhicules accidentés.", diplome: "CAP Carrosserie ou Bac pro Réparation des carrosseries" },
+                    { name: "Bijoutier", desc: "Crée et répare des bijoux avec précision et savoir-faire artisanal.", diplome: "CAP Art et techniques de la bijouterie-joaillerie" }
+                ]
+            }
+        ];
+
+        function renderCategories(data, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            data.forEach((category, index) => {
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.innerHTML = `
+                    <div class="category-icon">${category.icon}</div>
+                    <h3 class="category-title">${category.title}</h3>
+                    <p class="category-desc">${category.desc}</p>
+                    <div class="metiers-list" id="metiers-${containerId}-${index}">
+                        ${category.metiers.map(metier => `
+                            <div class="metier-item">
+                                <div class="metier-name">${metier.name}</div>
+                                <div class="metier-description">${metier.desc}</div>
+                                <div class="metier-diplome" style="margin-top: 0.5rem; color: #4a90e2; font-size: 0.9rem; font-weight: 600;">Diplôme requis : ${metier.diplome}</div>
+                                <a href="#parcours" class="metier-link" onclick="navigateToParcours()">Voir le parcours →</a>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                card.addEventListener('click', (e) => {
+                    if (!e.target.closest('.metier-link')) {
+                        const metiersList = document.getElementById(`metiers-${containerId}-${index}`);
+                        metiersList.classList.toggle('active');
+                    }
+                });
+                
+                container.appendChild(card);
+            });
+        }
+
+        function navigateToPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-button').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateToInterets() {
+            navigateToPage('interets');
+        }
+
+        function navigateToDomaines() {
+            navigateToPage('domaines');
+        }
+
+        function navigateToParcours() {
+            navigateToPage('parcours');
+        }
+
+        function scrollToParcours(sectionId) {
+            const sectionElement = document.getElementById(sectionId + '-section');
+            if (sectionElement) {
+                sectionElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        document.querySelectorAll('.nav-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const pageId = button.getAttribute('data-page');
+                navigateToPage(pageId);
+            });
+        });
+
+        async function onConfigChange(config) {
+            document.getElementById('siteTitle').textContent = config.site_title || defaultConfig.site_title;
+            document.getElementById('heroTitle').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('heroSubtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('primaryButton').textContent = config.primary_button || defaultConfig.primary_button;
+            document.getElementById('secondaryButton').textContent = config.secondary_button || defaultConfig.secondary_button;
+
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+
+            document.body.style.background = backgroundColor;
+            document.body.style.color = textColor;
+
+            document.querySelector('header').style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+            
+            document.querySelectorAll('.btn-primary').forEach(btn => {
+                btn.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${primaryColor}dd 100%)`;
+            });
+
+            document.querySelectorAll('.btn-secondary').forEach(btn => {
+                btn.style.background = secondaryColor;
+                btn.style.color = 'white';
+                btn.style.borderColor = secondaryColor;
+            });
+
+            document.querySelectorAll('.category-card:hover').forEach(card => {
+                card.style.borderColor = primaryColor;
+            });
+
+            document.querySelectorAll('.metier-name').forEach(name => {
+                name.style.color = primaryColor;
+            });
+
+            document.querySelectorAll('.metier-link').forEach(link => {
+                link.style.color = secondaryColor;
+            });
+
+            document.querySelectorAll('.resource-link').forEach(link => {
+                link.style.color = secondaryColor;
+            });
+
+            document.querySelectorAll('.parcours-content h3').forEach(h3 => {
+                h3.style.color = primaryColor;
+            });
+
+            document.querySelectorAll('.resource-card').forEach(card => {
+                card.style.borderLeftColor = primaryColor;
+            });
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (value) => {
+                                config.accent_color = value;
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                config.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => {
+                                config.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["site_title", config.site_title || defaultConfig.site_title],
+                    ["hero_title", config.hero_title || defaultConfig.hero_title],
+                    ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                    ["primary_button", config.primary_button || defaultConfig.primary_button],
+                    ["secondary_button", config.secondary_button || defaultConfig.secondary_button]
+                ])
+            });
+        }
+
+        renderCategories(interetsData, 'interetsGrid');
+        renderCategories(domainesData, 'domainesGrid');
+        renderCategories(environnementData, 'environnementGrid');
+
+        // Logique du questionnaire
+        const quizAnswers = {};
+        let currentQuestion = 1;
+
+        // Base de données des métiers selon les combinaisons de réponses
+        const metierDatabase = {
+            // Aider + diverses combinaisons
+            'aider-exterieur-sciences-manuel': {
+                metier: 'Aide-soignant',
+                description: 'Tu accompagnes les personnes dans leur quotidien et veilles à leur bien-être. Un métier humain et gratifiant où tu fais la différence chaque jour.',
+                diplome: 'Diplôme d\'État d\'aide-soignant (DEAS)'
+            },
+            'aider-exterieur-sciences-intellectuel': {
+                metier: 'Garde forestier',
+                description: 'Tu protèges la nature tout en sensibilisant le public à l\'environnement. Un métier au service de tous en plein air.',
+                diplome: 'Bac pro Forêt ou BTSA Gestion forestière'
+            },
+            'aider-exterieur-sciences-relationnel': {
+                metier: 'Éducateur spécialisé',
+                description: 'Tu accompagnes des personnes en difficulté dans leur parcours de vie, en extérieur comme en intérieur.',
+                diplome: 'Bac+3 : Diplôme d\'État d\'éducateur spécialisé'
+            },
+            'aider-exterieur-sciences-numerique': {
+                metier: 'Technicien en traitement de l\'eau',
+                description: 'Tu assures la qualité de l\'eau potable pour tous, un service essentiel à la population.',
+                diplome: 'Bac+2 : BTS Métiers de l\'eau'
+            },
+            'aider-bureau-sciences-intellectuel': {
+                metier: 'Pharmacien',
+                description: 'Tu conseilles les patients sur leur santé et leur bien-être, en t\'appuyant sur tes connaissances scientifiques.',
+                diplome: 'Bac+6 : Diplôme d\'État de docteur en pharmacie'
+            },
+            'aider-bureau-maths-intellectuel': {
+                metier: 'Conseiller d\'orientation',
+                description: 'Tu guides les jeunes dans leurs choix d\'études et de carrière, un rôle clé pour leur avenir.',
+                diplome: 'Bac+5 : Master psychologie + concours'
+            },
+            'aider-labo-sciences-intellectuel': {
+                metier: 'Laborantin',
+                description: 'Tu réalises des analyses médicales essentielles au diagnostic et au traitement des patients.',
+                diplome: 'Bac+2 : BTS Analyses de biologie médicale'
+            },
+            'aider-contact-sciences-relationnel': {
+                metier: 'Infirmier',
+                description: 'Tu soignes les patients au quotidien et les accompagnes avec humanité et professionnalisme.',
+                diplome: 'Bac+3 : Diplôme d\'État d\'infirmier'
+            },
+            'aider-contact-lettres-relationnel': {
+                metier: 'Éducateur de jeunes enfants',
+                description: 'Tu accompagnes le développement et l\'éveil des tout-petits avec bienveillance.',
+                diplome: 'Bac+3 : Diplôme d\'État d\'éducateur de jeunes enfants'
+            },
+            'aider-contact-sciences-manuel': {
+                metier: 'Kinésithérapeute',
+                description: 'Tu aides les patients à retrouver leurs capacités motrices grâce à des soins personnalisés.',
+                diplome: 'Bac+5 : Diplôme d\'État de masseur-kinésithérapeute'
+            },
+
+            // Créer + diverses combinaisons
+            'creer-exterieur-sciences-manuel': {
+                metier: 'Paysagiste',
+                description: 'Tu conçois et aménages des espaces verts magnifiques pour embellir le cadre de vie.',
+                diplome: 'Bac pro Aménagements paysagers ou BTS Aménagements paysagers'
+            },
+            'creer-exterieur-arts-manuel': {
+                metier: 'Sculpteur sur pierre',
+                description: 'Tu crées des œuvres d\'art en plein air, transformant la pierre en beauté.',
+                diplome: 'CAP ou DN MADE Matériaux'
+            },
+            'creer-bureau-arts-numerique': {
+                metier: 'Graphiste',
+                description: 'Tu conçois des visuels créatifs pour la communication : logos, affiches, sites web.',
+                diplome: 'Bac+2/3 : BTS Design graphique ou DN MADE'
+            },
+            'creer-bureau-arts-intellectuel': {
+                metier: 'Designer produit',
+                description: 'Tu imagines l\'apparence et l\'ergonomie d\'objets du quotidien avec créativité.',
+                diplome: 'Bac+3/5 : DN MADE ou diplôme d\'école de design'
+            },
+            'creer-labo-sciences-intellectuel': {
+                metier: 'Ingénieur R&D',
+                description: 'Tu conçois et testes de nouveaux produits innovants qui changeront demain.',
+                diplome: 'Bac+5 : Diplôme d\'ingénieur'
+            },
+            'creer-labo-maths-intellectuel': {
+                metier: 'Développeur d\'applications mobiles',
+                description: 'Tu crées des applications innovantes qui facilitent la vie de millions d\'utilisateurs.',
+                diplome: 'Bac+2/5 : BTS, BUT ou Master informatique'
+            },
+            'creer-labo-arts-manuel': {
+                metier: 'Pâtissier',
+                description: 'Tu réalises des créations sucrées alliant technique et esthétisme.',
+                diplome: 'CAP Pâtissier ou Bac pro Boulanger-pâtissier'
+            },
+            'creer-contact-arts-relationnel': {
+                metier: 'Architecte d\'intérieur',
+                description: 'Tu transformes les espaces de vie en lieux esthétiques et fonctionnels.',
+                diplome: 'Bac+3/5 : DN MADE ou Diplôme d\'école spécialisée'
+            },
+            'creer-bureau-maths-numerique': {
+                metier: 'Développeur web',
+                description: 'Tu crées des sites internet innovants et interactifs qui servent des millions d\'utilisateurs.',
+                diplome: 'Bac+2/3 : BTS, BUT ou licence informatique'
+            },
+            'creer-contact-lettres-relationnel': {
+                metier: 'Community manager',
+                description: 'Tu crées du contenu créatif pour animer les réseaux sociaux des entreprises.',
+                diplome: 'Bac+2/3 : BTS Communication ou BUT MMI'
+            },
+
+            // Analyser + diverses combinaisons
+            'analyser-exterieur-sciences-intellectuel': {
+                metier: 'Géomètre-topographe',
+                description: 'Tu analyses et cartographies les terrains avec précision pour les projets de construction.',
+                diplome: 'Bac+2/3 : BTS Géomètre-topographe ou Licence pro'
+            },
+            'analyser-bureau-maths-intellectuel': {
+                metier: 'Data analyst',
+                description: 'Tu analyses de grandes quantités de données pour aider les entreprises à prendre les bonnes décisions.',
+                diplome: 'Bac+3/5 : Licence ou master en statistiques, informatique'
+            },
+            'analyser-bureau-maths-numerique': {
+                metier: 'Expert en cybersécurité',
+                description: 'Tu protèges les systèmes informatiques en analysant les failles et menaces potentielles.',
+                diplome: 'Bac+5 : Master cybersécurité ou école d\'ingénieur'
+            },
+            'analyser-bureau-sciences-intellectuel': {
+                metier: 'Analyste financier',
+                description: 'Tu étudies les données économiques pour conseiller sur les meilleurs investissements.',
+                diplome: 'Bac+5 : Master finance ou école de commerce'
+            },
+            'analyser-labo-sciences-intellectuel': {
+                metier: 'Chercheur en biologie',
+                description: 'Tu étudies les organismes vivants pour faire avancer la connaissance scientifique.',
+                diplome: 'Bac+8 : Doctorat en biologie'
+            },
+            'analyser-labo-maths-intellectuel': {
+                metier: 'Ingénieur mécanique',
+                description: 'Tu analyses et conçois des systèmes mécaniques complexes et performants.',
+                diplome: 'Bac+5 : Diplôme d\'ingénieur en mécanique'
+            },
+            'analyser-bureau-lettres-intellectuel': {
+                metier: 'Avocat',
+                description: 'Tu analyses des situations juridiques complexes pour défendre les droits de tes clients.',
+                diplome: 'Bac+5 : Master en droit + CAPA'
+            },
+            'analyser-contact-sciences-relationnel': {
+                metier: 'Conseiller financier',
+                description: 'Tu analyses la situation financière de tes clients pour leur proposer les meilleures solutions.',
+                diplome: 'Bac+2/5 : BTS Banque ou Master finance'
+            },
+            'analyser-labo-sciences-manuel': {
+                metier: 'Technicien de laboratoire',
+                description: 'Tu réalises des analyses et expériences scientifiques avec rigueur et précision.',
+                diplome: 'Bac+2 : BTS ou BUT en analyses de biologie médicale'
+            },
+            'analyser-bureau-sciences-numerique': {
+                metier: 'Administrateur systèmes',
+                description: 'Tu analyses et gères l\'infrastructure informatique pour garantir son bon fonctionnement.',
+                diplome: 'Bac+2/3 : BTS, BUT ou Licence informatique'
+            },
+
+            // Organiser + diverses combinaisons
+            'organiser-exterieur-maths-relationnel': {
+                metier: 'Conducteur de travaux',
+                description: 'Tu coordonnes les équipes sur les chantiers et organises le bon déroulement des travaux.',
+                diplome: 'Bac+2/5 : BTS Bâtiment ou diplôme d\'ingénieur'
+            },
+            'organiser-bureau-maths-intellectuel': {
+                metier: 'Contrôleur de gestion',
+                description: 'Tu organises le suivi des performances financières pour optimiser la gestion de l\'entreprise.',
+                diplome: 'Bac+5 : Master contrôle de gestion ou école de commerce'
+            },
+            'organiser-bureau-maths-numerique': {
+                metier: 'Chef de produit',
+                description: 'Tu organises la stratégie d\'un produit de sa conception à sa commercialisation.',
+                diplome: 'Bac+5 : Master marketing ou école de commerce'
+            },
+            'organiser-bureau-lettres-intellectuel': {
+                metier: 'Chargé de communication',
+                description: 'Tu organises et coordonnes les actions de communication pour promouvoir l\'image de l\'entreprise.',
+                diplome: 'Bac+3/5 : Licence ou Master en communication'
+            },
+            'organiser-contact-maths-relationnel': {
+                metier: 'Responsable de magasin',
+                description: 'Tu gères une équipe de vendeurs et organises les ventes pour atteindre les objectifs.',
+                diplome: 'Bac+2/3 : BTS Management commercial ou Licence'
+            },
+            'organiser-contact-lettres-relationnel': {
+                metier: 'Guide touristique',
+                description: 'Tu organises et animes des visites pour faire découvrir des lieux extraordinaires.',
+                diplome: 'Bac+2/3 : BTS Tourisme ou Licence tourisme'
+            },
+            'organiser-labo-sciences-manuel': {
+                metier: 'Technicien de maintenance',
+                description: 'Tu organises la maintenance des machines pour assurer la continuité de la production.',
+                diplome: 'Bac pro ou BTS Maintenance des systèmes'
+            },
+            'organiser-bureau-maths-relationnel': {
+                metier: 'Logisticien',
+                description: 'Tu organises le stockage et l\'acheminement des marchandises avec efficacité.',
+                diplome: 'Bac+2/5 : BTS, BUT ou Master logistique'
+            },
+            'organiser-contact-arts-relationnel': {
+                metier: 'Régisseur de spectacle',
+                description: 'Tu coordonnes les aspects techniques d\'un événement culturel pour en assurer le succès.',
+                diplome: 'Bac+2/3 : BTS ou Licence spectacle vivant'
+            },
+            'organiser-bureau-sciences-intellectuel': {
+                metier: 'Responsable formation',
+                description: 'Tu organises le développement des compétences des employés dans l\'entreprise.',
+                diplome: 'Bac+5 : Master Ressources Humaines'
+            }
+        };
+
+        // Métiers par défaut si combinaison non trouvée
+        const defaultMetiers = {
+            'aider': { metier: 'Infirmier', description: 'Tu soignes et accompagnes les patients avec humanité.', diplome: 'Bac+3 : Diplôme d\'État d\'infirmier' },
+            'creer': { metier: 'Graphiste', description: 'Tu conçois des visuels créatifs et innovants.', diplome: 'Bac+2/3 : BTS Design graphique ou DN MADE' },
+            'analyser': { metier: 'Data analyst', description: 'Tu analyses des données pour guider les décisions.', diplome: 'Bac+3/5 : Licence ou master en statistiques' },
+            'organiser': { metier: 'Chef de produit', description: 'Tu organises la stratégie complète d\'un produit.', diplome: 'Bac+5 : Master marketing ou école de commerce' }
+        };
+
+        document.querySelectorAll('.quiz-option').forEach(button => {
+            button.addEventListener('click', function() {
+                const questionDiv = this.closest('.quiz-question');
+                const questionId = questionDiv.id;
+                const value = this.getAttribute('data-value');
+                
+                // Sauvegarder la réponse
+                quizAnswers[questionId] = value;
+                
+                // Marquer visuellement le bouton sélectionné
+                questionDiv.querySelectorAll('.quiz-option').forEach(btn => btn.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                // Passer à la question suivante après un court délai
+                setTimeout(() => {
+                    if (currentQuestion < 4) {
+                        document.getElementById(`question-${currentQuestion}`).classList.remove('active');
+                        currentQuestion++;
+                        document.getElementById(`question-${currentQuestion}`).classList.add('active');
+                        
+                        // Mettre à jour la barre de progression
+                        document.querySelectorAll('.progress-dot').forEach((dot, index) => {
+                            if (index < currentQuestion - 1) {
+                                dot.classList.add('completed');
+                                dot.classList.remove('active');
+                            } else if (index === currentQuestion - 1) {
+                                dot.classList.add('active');
+                            } else {
+                                dot.classList.remove('active', 'completed');
+                            }
+                        });
+                    } else {
+                        // Afficher le résultat
+                        showResult();
+                    }
+                }, 300);
+            });
+        });
+
+        function showResult() {
+            document.getElementById(`question-4`).classList.remove('active');
+            
+            // Construire la clé de combinaison
+            const combinationKey = `${quizAnswers['question-1']}-${quizAnswers['question-2']}-${quizAnswers['question-3']}-${quizAnswers['question-4']}`;
+            
+            // Chercher le métier correspondant
+            let result = metierDatabase[combinationKey];
+            
+            // Si pas de correspondance exacte, utiliser le métier par défaut basé sur la motivation
+            if (!result) {
+                result = defaultMetiers[quizAnswers['question-1']];
+            }
+            
+            // Afficher le résultat
+            document.getElementById('result-metier').textContent = result.metier;
+            document.getElementById('result-description').textContent = result.description;
+            document.getElementById('result-diplome').textContent = `📚 ${result.diplome}`;
+            
+            document.getElementById('quiz-result').classList.add('active');
+            document.getElementById('quiz-progress').style.display = 'none';
+            
+            // Toutes les barres en vert
+            document.querySelectorAll('.progress-dot').forEach(dot => {
+                dot.classList.add('completed');
+                dot.classList.remove('active');
+            });
+        }
+
+        function resetQuiz() {
+            // Réinitialiser les réponses
+            Object.keys(quizAnswers).forEach(key => delete quizAnswers[key]);
+            currentQuestion = 1;
+            
+            // Réinitialiser l'affichage
+            document.getElementById('quiz-result').classList.remove('active');
+            document.getElementById('question-1').classList.add('active');
+            document.getElementById('quiz-progress').style.display = 'flex';
+            
+            // Réinitialiser les sélections
+            document.querySelectorAll('.quiz-option').forEach(btn => btn.classList.remove('selected'));
+            
+            // Réinitialiser la barre de progression
+            document.querySelectorAll('.progress-dot').forEach((dot, index) => {
+                dot.classList.remove('completed');
+                if (index === 0) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            // Scroller vers le haut du questionnaire
+            document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Exposer la fonction resetQuiz globalement
+        window.resetQuiz = resetQuiz;
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a8eef77731ab82b',t:'MTc2NDg4OTM4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
